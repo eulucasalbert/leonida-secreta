@@ -213,8 +213,8 @@ td:last-child{font-weight:600;padding-right:0}
           (it.cap?'<span class="tag">'+esc(it.cap)+'</span>':'')+(it.val?'<span class="tag">'+esc(it.val)+'</span>':'')+'</div>'+
         '<h2>'+esc(it.t)+'</h2>'+
         (it.ph?'<img src="photos/'+it.ph+'.jpg" alt="Imagem do jogo: '+esc(it.t)+'"><p class="cred">'+(it.phn?'Mostra: '+esc(it.phn)+'. ':'')+'Imagem: GTA VI Landmarks Data (CC BY 4.0), map.gtadb.org</p>':'')+
-        (it.ph?'':'<p class="cred">Sem foto de uso livre deste ponto. '+(it.cat==="carro"?'Fotos do carro':'Fotos do local')+' no guia: <a href="'+it.src[0][1]+'" target="_blank" rel="noopener">'+esc(it.src[0][0])+'</a></p>')+
-        (it.ph&&it.cat==="carro"?'<p class="cred">Foto do carro em si: <a href="'+it.src[0][1]+'" target="_blank" rel="noopener">'+esc(it.src[0][0])+'</a></p>':'')+
+        (it.ph?'':'<p class="cred">Sem foto de uso livre deste ponto. '+(it.cat==="carro"?'Fotos do carro':'Fotos do local')+' no guia: <a href="'+(it.foto||it.src[0])[1]+'" target="_blank" rel="noopener">'+esc((it.foto||it.src[0])[0])+'</a></p>')+
+        (it.ph&&it.cat==="carro"?'<p class="cred">Foto do carro em si: <a href="'+(it.foto||it.src[0])[1]+'" target="_blank" rel="noopener">'+esc((it.foto||it.src[0])[0])+'</a></p>':'')+
         '<p>'+esc(it.d)+'</p>'+
         (it.steps?'<h3>Passo a passo</h3><ol>'+it.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ol>':'')+
         '<p class="prec">'+(it.p==="e"?'Marcador em cima do local identificado no mapa da comunidade.':'Área aproximada: o círculo mostra a região descrita nos guias. Procure dentro dele.')+'</p>'+
