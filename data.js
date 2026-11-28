@@ -147,7 +147,7 @@ const ITEMS = [
     cap: "Capítulo 2 (Port Gellhorn)", val: "Sem rastreador",
     d: "Muscle car guardado no La Cascara Motel, em Port Gellhorn, território da gangue Kolts. O motel também é citado como uma das melhores Operações Ilegais para tirar dinheiro no capítulo 2.",
     src: [S.mods, S.vice] },
-  { id: "elegy", cat: "carro", il: "il-elegy", ia: 1, t: "Annis Drifter Elegy", x: -6733, y: 2325, p: "a", r: 420,
+  { id: "elegy", cat: "carro", il: "il-elegy-v2", ia: 1, t: "Annis Drifter Elegy", x: -6733, y: 2325, p: "a", r: 420,
     cap: "Capítulo 2", val: "Registro ≈ $14 mil",
     d: "Carro de drift escondido numa oficina atrás da pista de arrancada do Gellhorn International Raceway. Entra-se pela porta lateral e pelos escritórios. Os guias divergem sobre o rastreador, então escaneie com o app WAiNK antes de levar ao Moses.",
     src: [S.scoop, S.info, S.mods] },
