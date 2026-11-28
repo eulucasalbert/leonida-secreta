@@ -145,7 +145,8 @@ h3{font:700 14px/1.2 var(--font-display);letter-spacing:.1em;text-transform:uppe
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
 td{padding:6px 8px 6px 0;border-top:1px solid var(--line);vertical-align:top}
-td:first-child{white-space:nowrap;color:var(--muted)}
+td:first-child{color:var(--muted)}
+td:nth-child(2):not(:last-child){white-space:nowrap;color:var(--sun);font-weight:600;letter-spacing:.06em}
 td:last-child{font-weight:600;padding-right:0}
 .rodape{font-size:11.5px;color:var(--muted);padding:12px 18px 16px;border-top:1px solid var(--line);line-height:1.45}
 
@@ -244,7 +245,7 @@ td:last-child{font-weight:600;padding-right:0}
   var ativo={},sel=null,aba="locais",circulo=null,marcas={};
   Object.keys(CATS).forEach(function(k){ativo[k]=true});
 
-  $("resumo").textContent=ITEMS.length+" segredos no mapa · conferido em 27/11/2026 · patch 01.002.002";
+  $("resumo").textContent=ITEMS.length+" segredos no mapa · conferido em 28/11/2026 · patch 01.002.002";
 
   var map=null;
   if(window.L){
