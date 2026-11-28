@@ -93,7 +93,10 @@ const CATS = {
   glitch:   { nome: "Glitches",             cor: "#ff5d8f", ico: '<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>' },
   missao:   { nome: "Missões secundárias",  cor: "#f3ead2", ico: '<path d="M5 3h2v18H5zM8 4h11l-2.500 4L19 12H8z"/>' },
   carta:    { nome: "Cartas colecionáveis", cor: "#4fe0d0", ico: '<path fill-rule="evenodd" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm6 5l-3 5 3 5 3-5z"/>' },
-  misterio: { nome: "Enigmas e easter eggs", cor: "#c79bff", ico: '<path d="M12 2a6 6 0 0 0-6 6h3a3 3 0 1 1 4.500 2.600c-1.700 1-3 2.400-3 4.400v1h3v-1c0-.800.600-1.400 1.500-2A6 6 0 0 0 12 2zm-1.500 16h3v3h-3z"/>' }
+  misterio: { nome: "Enigmas e easter eggs", cor: "#c79bff", ico: '<path d="M12 2a6 6 0 0 0-6 6h3a3 3 0 1 1 4.500 2.600c-1.700 1-3 2.400-3 4.400v1h3v-1c0-.800.600-1.400 1.500-2A6 6 0 0 0 12 2zm-1.500 16h3v3h-3z"/>' },
+  cofre:    { nome: "Cofres e códigos",     cor: "#c9cfe0", ico: '<path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0zm2 4v4h2v-4z"/>' },
+  colec:    { nome: "Colecionáveis",        cor: "#ff9de2", ico: '<path d="M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.600z"/>' },
+  salto:    { nome: "Saltos acrobáticos",   cor: "#a3e635", ico: '<path d="M2 19h20v2H2zM3 17l14-8v8zM17 4h5v5l-2-2-3 3-1.5-1.5 3-3z"/>' },
 };
 
 const ITEMS = [

@@ -78,6 +78,7 @@ h1 .l2{font:400 40px/1 var(--font-script);color:var(--sun);margin:-12px 0 0 92px
 #busca:focus{outline:0;border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,79,154,.22)}
 #busca::placeholder{color:var(--muted)}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chip b small{font-size:11px;color:var(--muted);font-weight:600}
 .chip{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px 6px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);
   background:color-mix(in srgb,var(--c) 13%,var(--night-2));font-size:11.5px;font-weight:600;line-height:1.1;transition:transform .12s,opacity .15s,background .15s}
 .chip:hover{transform:translateY(-1px)}
@@ -160,6 +161,28 @@ td:last-child{font-weight:600;padding-right:0}
 .pin svg{transform:rotate(45deg);display:block}
 .leaflet-marker-icon:hover .pin{transform:rotate(-45deg) scale(1.18)}
 .pin.sel{transform:rotate(-45deg) scale(1.25);border-color:var(--sun);z-index:999}
+.pin.ok,.mini.ok{opacity:.42}
+.mini{position:relative;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(5,6,25,.5);transition:transform .15s}
+.leaflet-marker-icon:hover .mini{transform:scale(1.25)}
+.mini.sel{transform:scale(1.5);border-color:var(--sun)}
+.mini.sel::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #fff;animation:pulso 1.6s ease-out infinite}
+.prog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.prog b{color:var(--text);font-variant-numeric:tabular-nums}
+.prog .barra{flex:1 1 100%;height:5px;border-radius:5px;background:var(--night-2);overflow:hidden}
+.prog .barra i{display:block;height:100%;background:var(--grad);width:0}
+.prog label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.prog input{accent-color:var(--pink)}
+.prog button{margin-left:auto;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--night-2);font-size:12.5px;font-weight:600}
+.prog button:hover{border-color:var(--pink)}
+.row.ok{opacity:.55}
+.row .chk{position:absolute;right:30px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--grad);color:var(--ink);font:700 12px/20px var(--font-body);text-align:center}
+.mais{align-self:stretch;padding:8px 10px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--c) 55%,transparent);background:transparent;color:var(--c);font-weight:600;font-size:13px}
+.mais:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
+.achei{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:var(--night-2);font:700 16px/1.2 var(--font-display);letter-spacing:.06em;text-transform:uppercase}
+.achei.on{border-color:transparent;background:#1f6b45;color:#eafff2}
+.ppach{align-self:flex-start;margin-top:2px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--night-2);color:var(--text);font-size:12.5px;font-weight:600;cursor:pointer}
+.ppach.on{background:#1f6b45;border-color:transparent}
+.botoes{display:flex;gap:8px;flex-wrap:wrap}.botoes>*{flex:1 1 160px}
 .pin.sel::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #fff;animation:pulso 1.6s ease-out infinite}
 @keyframes pulso{from{transform:scale(.7);opacity:.9}to{transform:scale(1.5);opacity:0}}
 .leaflet-container{font-family:var(--font-body);background:var(--sea)}
@@ -222,9 +245,10 @@ td:last-child{font-weight:600;padding-right:0}
       </div>
       <input id="busca" type="search" placeholder="Buscar: Penumbra, cofre, carta, Hamlet…" aria-label="Buscar locais">
       <div class="chips" id="chips"></div>
+      <div class="prog" id="progbox"><span>Encontrados: <b id="prog">0</b></span><label><input type="checkbox" id="esconde"> Esconder os encontrados</label><button id="perto" type="button">Próximo não encontrado</button><span class="barra"><i id="progbar"></i></span></div>
     </div>
     <div id="conteudo"></div>
-    <div class="rodape">Mapa e fotos de locais: GTA VI Map Tiles e Landmarks Data (CC BY 4.0), <a href="https://map.gtadb.org" target="_blank" rel="noopener">map.gtadb.org</a>; blocos reagrupados e fotos recortadas. Marcadores posicionados a partir dos guias citados em cada local. Página de fã, sem ligação com a Rockstar Games.</div>
+    <div class="rodape">Mapa e fotos de locais: GTA VI Map Tiles e Landmarks Data (CC BY 4.0), <a href="https://map.gtadb.org" target="_blank" rel="noopener">map.gtadb.org</a>; blocos reagrupados e fotos recortadas. Marcadores posicionados a partir dos guias citados em cada local. Cartas, cofres, saltos, colecionáveis, naufrágios e parte dos segredos: pinos adaptados e traduzidos do mapa <a href="https://gtascoop.com/map/" target="_blank" rel="noopener">GTA Scoop</a>, que adapta o mapa da GTA Wiki (CC BY-SA 3.0); esses pinos traduzidos (extra.js) seguem sob <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Página de fã, sem ligação com a Rockstar Games.</div>
   </div>
 </aside>
 <div id="mapa">
@@ -234,18 +258,27 @@ td:last-child{font-weight:600;padding-right:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="data.js"></script>
+<script src="extra.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
   var ico=function(k,n){return '<svg viewBox="0 0 24 24" width="'+n+'" height="'+n+'" fill="#15143a" aria-hidden="true">'+CATS[k].ico+'</svg>'};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var ll=function(x,y){return [-(16384-y)/8,(x+16384)/8]};
-  var CURTO={carro:"Carros",arma:"Armas",grana:"Dinheiro",trampo:"Ganhar muito",glitch:"Glitches",missao:"Missões",carta:"Cartas",misterio:"Enigmas"};
+  var CURTO={carro:"Carros",arma:"Armas",grana:"Dinheiro",trampo:"Ganhar muito",glitch:"Glitches",missao:"Missões",carta:"Cartas",misterio:"Enigmas",cofre:"Cofres",colec:"Colecionáveis",salto:"Saltos"};
+  var NCUR=ITEMS.length;
+  var SCOOP="GTA Scoop – mapa e guia (CC BY-SA 3.0)";
+  (typeof EXTRA!=="undefined"?EXTRA:[]).forEach(function(e){e.ext=1;e.val=e.w;e.cap=e.q;e.src=[[SCOOP,e.u]];ITEMS.push(e)});
+  var POR={};ITEMS.forEach(function(it){POR[it.id]=it});
+  var ACH={},esconder=false,abertos={};
+  try{ACH=JSON.parse(localStorage.getItem("leonida-achados")||"{}")||{};esconder=localStorage.getItem("leonida-esconder")==="1"}catch(e){ACH={}}
+  function salvar(){try{localStorage.setItem("leonida-achados",JSON.stringify(ACH));localStorage.setItem("leonida-esconder",esconder?"1":"0")}catch(e){}}
+  function marcar(id){if(ACH[id])delete ACH[id];else ACH[id]=1;salvar();chips();desenhar();if(map&&marcas[id]&&marcas[id].isPopupOpen()){marcas[id].setPopupContent(cartao(POR[id]))}}
   var TODO=[ll(-8600,-7600),ll(3000,9300)];
   var ativo={},sel=null,aba="locais",circulo=null,marcas={};
-  Object.keys(CATS).forEach(function(k){ativo[k]=true});
+  Object.keys(CATS).forEach(function(k){ativo[k]=k!=="salto"});
 
-  $("resumo").textContent=ITEMS.length+" segredos no mapa · conferido em 28/11/2026 · patch 01.002.002";
+  $("resumo").textContent=NCUR+" segredos com passo a passo + "+(ITEMS.length-NCUR)+" pinos de colecionáveis · conferido em 28/11/2026 · patch 01.002.002";
 
   var map=null;
   if(window.L){
@@ -258,11 +291,14 @@ td:last-child{font-weight:600;padding-right:0}
     map.fitBounds(TODO);
     ITEMS.forEach(function(it){
       var c=CATS[it.cat];
-      var m=L.marker(ll(it.x,it.y),{title:it.t,keyboard:false,riseOnHover:true,
+      var m=it.ext?L.marker(ll(it.x,it.y),{title:it.t,keyboard:false,riseOnHover:true,
+        icon:L.divIcon({className:"",iconSize:[20,20],iconAnchor:[10,10],
+          html:'<div class="mini" data-id="'+it.id+'" style="background-color:'+c.cor+'">'+ico(it.cat,11)+'</div>'})})
+        :L.marker(ll(it.x,it.y),{title:it.t,keyboard:false,riseOnHover:true,zIndexOffset:500,
         icon:L.divIcon({className:"",iconSize:[32,32],iconAnchor:[16,37],
           html:'<div class="pin" data-id="'+it.id+'" style="background-color:'+c.cor+'">'+ico(it.cat,17)+'</div>'})});
-      m.bindTooltip(it.t,{direction:"top",offset:[0,-38]});
-      m.bindPopup(function(){return cartao(it)},{maxWidth:260,minWidth:230,autoPanPadding:[20,20],offset:[0,-30]});
+      m.bindTooltip(it.t,{direction:"top",offset:[0,it.ext?-12:-38]});
+      m.bindPopup(function(){return cartao(it)},{maxWidth:260,minWidth:230,autoPanPadding:[20,20],offset:[0,it.ext?-6:-30]});
       m.on("click",function(){abrir(it.id,true)});
       marcas[it.id]=m;
     });
@@ -278,20 +314,23 @@ td:last-child{font-weight:600;padding-right:0}
       '<span class="ppv" style="background:'+c.cor+'">'+esc(it.val||c.nome)+'</span>'+
       (it.cap?'<span class="ppc">'+esc(it.cap)+'</span>':'')+
       '<span class="ppr">Referências: '+it.src.slice(0,3).map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0].split(" – ")[0])+'</a>'}).join(" · ")+'</span>'+
-      '<span class="ppc">'+(it.p==="e"?'Local identificado':'Área aproximada')+' · passo a passo no painel</span></div></div>';
+      '<span class="ppc">'+(it.p==="e"?'Local identificado':'Área aproximada')+(it.ext?' · detalhes no painel':' · passo a passo no painel')+'</span>'+
+      '<button class="ppach'+(ACH[it.id]?' on':'')+'" data-id="'+it.id+'">'+(ACH[it.id]?'✓ Encontrado':'Marcar como encontrado')+'</button></div></div>';
   }
   function visiveis(){
     var q=$("busca").value.trim().toLowerCase();
     return ITEMS.filter(function(it){
       if(!ativo[it.cat])return false;
+      if(esconder&&ACH[it.id]&&it.id!==sel)return false;
       if(!q)return true;
       return (it.t+" "+it.d+" "+(it.cap||"")+" "+(it.val||"")+" "+(it.steps||[]).join(" ")).toLowerCase().indexOf(q)>=0;
     });
   }
   function chips(){
-    var n={};ITEMS.forEach(function(it){n[it.cat]=(n[it.cat]||0)+1});
+    var n={},f={},tot=0,ach=0;ITEMS.forEach(function(it){n[it.cat]=(n[it.cat]||0)+1;if(ACH[it.id]){f[it.cat]=(f[it.cat]||0)+1;ach++}tot++});
+    $("prog").textContent=ach+" de "+tot;$("progbar").style.width=(tot?ach/tot*100:0)+"%";$("esconde").checked=esconder;
     $("chips").innerHTML=Object.keys(CATS).map(function(k){var c=CATS[k];
-      return '<button class="chip" data-cat="'+k+'" aria-pressed="'+ativo[k]+'" title="'+esc(c.nome)+'" style="--c:'+c.cor+'"><span class="lin"><span class="dot">'+ico(k,13)+'</span><b>'+n[k]+'</b></span>'+esc(CURTO[k]||c.nome)+'</button>'}).join("");
+      return '<button class="chip" data-cat="'+k+'" aria-pressed="'+ativo[k]+'" title="'+esc(c.nome)+'" style="--c:'+c.cor+'"><span class="lin"><span class="dot">'+ico(k,13)+'</span><b>'+(f[k]?f[k]+'<small>/'+n[k]+'</small>':n[k])+'</b></span>'+esc(CURTO[k]||c.nome)+'</button>'}).join("");
   }
   function pinos(){
     if(!map)return;
@@ -299,13 +338,13 @@ td:last-child{font-weight:600;padding-right:0}
     ITEMS.forEach(function(it){var m=marcas[it.id];
       if(v[it.id]||it.id===sel){n++;if(!map.hasLayer(m))m.addTo(map)}else if(map.hasLayer(m))map.removeLayer(m)});
     $("conta").textContent=n;
-    document.querySelectorAll(".pin").forEach(function(p){p.classList.toggle("sel",p.getAttribute("data-id")===sel)});
+    document.querySelectorAll(".pin,.mini").forEach(function(p){var id=p.getAttribute("data-id");p.classList.toggle("sel",id===sel);p.classList.toggle("ok",!!ACH[id])});
   }
   function fontes(src){return '<h3>Fontes</h3><ul class="fontes">'+src.map(function(s){return '<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>'}).join("")+'</ul>'}
   function tabela(t){return '<div class="tw"><table>'+t.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+'</table></div>'}
   function linha(it){
     var c=CATS[it.cat],f=it.il||it.ph;
-    return '<button class="row" data-id="'+it.id+'" style="--c:'+c.cor+'"><span class="thumb">'+
+    return '<button class="row'+(ACH[it.id]?' ok':'')+'" data-id="'+it.id+'" style="--c:'+c.cor+'">'+(ACH[it.id]?'<span class="chk" aria-label="encontrado">✓</span>':'')+'<span class="thumb">'+
       (f?'<img src="photos/'+f+'.jpg" alt="" loading="lazy"><span class="dot">'+ico(it.cat,12)+'</span>':ico(it.cat,26))+'</span>'+
       '<span><span class="ttl">'+esc(it.t)+'</span><span class="meta">'+(it.val?'<em>'+esc(it.val)+'</em>':'')+(it.val&&it.cap?' · ':'')+esc(it.cap||'')+'</span></span>'+
       '<span class="seta" aria-hidden="true">›</span></button>';
@@ -316,7 +355,7 @@ td:last-child{font-weight:600;padding-right:0}
     var locais=aba==="locais";
     $("tab-locais").setAttribute("aria-selected",locais);
     $("tab-dicas").setAttribute("aria-selected",!locais);
-    $("busca").style.display=$("chips").style.display=(locais&&!sel)?"":"none";
+    $("busca").style.display=$("chips").style.display=$("progbox").style.display=(locais&&!sel)?"":"none";
     if(!locais){
       el.innerHTML=DICAS.map(function(d){return '<section class="dica"><h2>'+esc(d.t)+'</h2>'+(d.d?'<p>'+esc(d.d)+'</p>':'')+(d.tabela?tabela(d.tabela):'')+fontes(d.src)+'</section>'}).join("");
     }else if(sel){
@@ -329,20 +368,23 @@ td:last-child{font-weight:600;padding-right:0}
         (it.il?'<div class="capa"><img class="il" src="photos/'+it.il+'.jpg" alt="Ilustração: '+esc(it.t)+'">'+selo+'</div><p class="cred">'+(it.ia?'Ilustração gerada por IA (Magnific) para dar uma ideia. Não é captura do jogo; '+(it.cat==="carro"?'o modelo e a pintura reais':'o lugar e os detalhes reais')+' podem ser diferentes.':'Ilustração feita por @eulucasalbert para dar uma ideia do carro. Não é captura do jogo; o modelo e a pintura reais podem ser diferentes.')+'</p>':'')+
         (it.ph?'<div class="capa"><img src="photos/'+it.ph+'.jpg" alt="Imagem do jogo: '+esc(it.t)+'">'+(it.il?'':selo)+'</div><p class="cred">'+(it.phn?'Mostra: '+esc(it.phn)+'. ':'')+'Imagem: GTA VI Landmarks Data (CC BY 4.0), map.gtadb.org</p>':'')+
         (!it.il&&!it.ph?'<div class="capa semfoto">'+ico(it.cat,54)+selo+'</div>':'')+
-        (it.ph?'':'<p class="cred">'+(it.il?'':'Sem foto de uso livre deste ponto. ')+(it.cat==="carro"?(it.il?'Carro real no jogo':'Fotos do carro'):(it.il?'Como é no jogo':'Fotos do local'))+' no guia: '+guia+'</p>')+
+        (it.ph||it.ext?'':'<p class="cred">'+(it.il?'':'Sem foto de uso livre deste ponto. ')+(it.cat==="carro"?(it.il?'Carro real no jogo':'Fotos do carro'):(it.il?'Como é no jogo':'Fotos do local'))+' no guia: '+guia+'</p>')+
         (it.ph&&it.cat==="carro"?'<p class="cred">Foto do carro em si: '+guia+'</p>':'')+
-        (it.val||it.cap?'<div class="fatos">'+(it.val?'<div class="fato val"><small>Destaque</small><span>'+esc(it.val)+'</span></div>':'')+(it.cap?'<div class="fato"><small>Requisito</small><span>'+esc(it.cap)+'</span></div>':'')+'</div>':'')+
+        (it.val||it.cap?'<div class="fatos">'+(it.val?'<div class="fato val"><small>'+(it.ext?'Onde':'Destaque')+'</small><span>'+esc(it.val)+'</span></div>':'')+(it.cap?'<div class="fato"><small>'+(it.ext?'Quando':'Requisito')+'</small><span>'+esc(it.cap)+'</span></div>':'')+'</div>':'')+
         '<p>'+esc(it.d)+'</p>'+
         (it.steps?'<h3>Passo a passo</h3><ol class="passos">'+it.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ol>':'')+
-        '<p class="prec">'+(it.p==="e"?'Marcador em cima do local identificado no mapa da comunidade.':'Área aproximada: o círculo mostra a região descrita nos guias. Procure dentro dele.')+'</p>'+
-        (map?'<button class="ir" id="ir">Dar zoom no local</button>':'')+
+        '<p class="prec">'+(it.p==="e"?'Marcador em cima do local identificado no mapa da comunidade.':'Área aproximada: o círculo mostra a região descrita nos guias. Procure dentro dele.')+(it.cm?' Posição mapeada pela comunidade e ainda sendo conferida no jogo.':'')+'</p>'+
+        (it.ext?'<p class="cred" style="margin:0">Dados: GTA Scoop e GTA Wiki (CC BY-SA 3.0), traduzidos e adaptados.</p>':'')+
+        '<div class="botoes">'+(map?'<button class="ir" id="ir">Dar zoom no local</button>':'')+'<button class="achei'+(ACH[it.id]?' on':'')+'" id="achei">'+(ACH[it.id]?'✓ Encontrado':'Marcar como encontrado')+'</button></div>'+
         fontes(it.src)+'</article>';
       var r=$("rola"),h=document.querySelector(".hero").offsetHeight;if(r.scrollTop>h)r.scrollTop=h;
     }else{
       var v=visiveis(),html="";
       Object.keys(CATS).forEach(function(k){
         var g=v.filter(function(it){return it.cat===k});if(!g.length)return;
-        html+='<h3 class="grp" style="--c:'+CATS[k].cor+'">'+esc(CATS[k].nome)+' <span>'+g.length+'</span></h3>'+g.map(linha).join("");
+        var lim=($("busca").value.trim()||abertos[k])?g.length:12;
+        html+='<h3 class="grp" style="--c:'+CATS[k].cor+'">'+esc(CATS[k].nome)+' <span>'+g.length+'</span></h3>'+g.slice(0,lim).map(linha).join("")+
+          (g.length>lim?'<button class="mais" data-cat="'+k+'" style="--c:'+CATS[k].cor+'">Ver todos os '+g.length+'</button>':'');
       });
       el.innerHTML=html||'<p class="vazio">Nada encontrado. Limpe a busca ou ligue mais categorias.</p>';
     }
@@ -367,12 +409,21 @@ td:last-child{font-weight:600;padding-right:0}
   $("conteudo").addEventListener("click",function(e){
     var r=e.target.closest(".row");if(r){abrir(r.getAttribute("data-id"));return}
     if(e.target.id==="volta"){fechar();return}
+    var mb=e.target.closest(".mais");if(mb){abertos[mb.getAttribute("data-cat")]=1;desenhar();return}
+    if(e.target.closest("#achei")){marcar(sel);return}
     if(e.target.id==="ir"){voar(ITEMS.filter(function(i){return i.id===sel})[0])}
   });
   $("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var k=b.getAttribute("data-cat");ativo[k]=!ativo[k];chips();desenhar()});
   $("busca").addEventListener("input",desenhar);
   $("tab-locais").addEventListener("click",function(){aba="locais";desenhar()});
   $("tab-dicas").addEventListener("click",function(){aba="dicas";desenhar()});
+  document.addEventListener("click",function(e){var b=e.target.closest(".ppach");if(b){e.preventDefault();marcar(b.getAttribute("data-id"))}});
+  $("esconde").addEventListener("change",function(){esconder=this.checked;salvar();desenhar()});
+  $("perto").addEventListener("click",function(){
+    var c=map?map.getCenter():null,best=null,bd=1e18;
+    visiveis().forEach(function(it){if(ACH[it.id])return;var p=ll(it.x,it.y),dd=c?Math.pow(p[0]-c.lat,2)+Math.pow(p[1]-c.lng,2):0;if(dd<bd){bd=dd;best=it}});
+    if(best)abrir(best.id);
+  });
   $("tudo").addEventListener("click",function(){if(map){map.closePopup();map.flyToBounds(TODO,{duration:1.2})}});
   chips();desenhar();
 })();
