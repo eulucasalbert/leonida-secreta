@@ -84,6 +84,15 @@ td:last-child{font-weight:600;padding-right:0}
 .pin svg{transform:rotate(45deg);display:block}
 .pin.sel{outline:3px solid #fff;outline-offset:2px;z-index:999}
 .leaflet-container{font-family:var(--font-body);background:var(--sea)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--deep);color:var(--text);box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.leaflet-popup-content{margin:10px}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.pp{display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.35}
+.pp img{width:100%;border-radius:8px;aspect-ratio:16/10;object-fit:cover}
+.pp b{font:700 18px/1.1 var(--font-display)}
+.ppv{align-self:flex-start;padding:2px 8px;border-radius:6px;color:#10242c;font-weight:600}
+.ppc{color:var(--muted);font-size:12.5px}
+.ppr{font-size:12.5px}.pp a{color:var(--sand)}
 .leaflet-tooltip{background:var(--deep);color:var(--text);border:1px solid var(--line);font-weight:500;box-shadow:none}
 .leaflet-tooltip:before{display:none}
 .leaflet-bar a,.leaflet-bar a:hover{background:var(--deep);color:var(--text);border-color:var(--line)}
@@ -148,13 +157,23 @@ td:last-child{font-weight:600;padding-right:0}
         icon:L.divIcon({className:"",iconSize:[30,30],iconAnchor:[15,34],
           html:'<div class="pin" data-id="'+it.id+'" style="background:'+c.cor+'">'+ico(it.cat,16)+'</div>'})});
       m.bindTooltip(it.t,{direction:"top",offset:[0,-34]});
-      m.on("click",function(){abrir(it.id,false)});
+      m.bindPopup(function(){return cartao(it)},{maxWidth:250,minWidth:210,autoPanPadding:[20,20]});
+      m.on("click",function(){abrir(it.id,true)});
       marcas[it.id]=m;
     });
   }else{
     $("map").innerHTML='<p style="padding:20px">O mapa não carregou. Recarregue a página; a lista ao lado continua funcionando.</p>';
   }
 
+  function cartao(it){
+    var c=CATS[it.cat];
+    return '<div class="pp">'+(it.ph?'<img src="photos/'+it.ph+'.jpg" alt="">':'')+
+      '<b>'+esc(it.t)+'</b>'+
+      '<span class="ppv" style="background:'+c.cor+'">'+esc(it.val||c.nome)+'</span>'+
+      (it.cap?'<span class="ppc">'+esc(it.cap)+'</span>':'')+
+      '<span class="ppr">Referências: '+it.src.slice(0,3).map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0].split(" – ")[0])+'</a>'}).join(" · ")+'</span>'+
+      '<span class="ppc">'+(it.p==="e"?'Local identificado':'Área aproximada')+' · passo a passo no painel</span></div>';
+  }
   function visiveis(){
     var q=$("busca").value.trim().toLowerCase();
     return ITEMS.filter(function(it){
@@ -194,6 +213,8 @@ td:last-child{font-weight:600;padding-right:0}
           (it.cap?'<span class="tag">'+esc(it.cap)+'</span>':'')+(it.val?'<span class="tag">'+esc(it.val)+'</span>':'')+'</div>'+
         '<h2>'+esc(it.t)+'</h2>'+
         (it.ph?'<img src="photos/'+it.ph+'.jpg" alt="Imagem do jogo: '+esc(it.t)+'"><p class="cred">'+(it.phn?'Mostra: '+esc(it.phn)+'. ':'')+'Imagem: GTA VI Landmarks Data (CC BY 4.0), map.gtadb.org</p>':'')+
+        (it.ph?'':'<p class="cred">Sem foto de uso livre deste ponto. '+(it.cat==="carro"?'Fotos do carro':'Fotos do local')+' no guia: <a href="'+it.src[0][1]+'" target="_blank" rel="noopener">'+esc(it.src[0][0])+'</a></p>')+
+        (it.ph&&it.cat==="carro"?'<p class="cred">Foto do carro em si: <a href="'+it.src[0][1]+'" target="_blank" rel="noopener">'+esc(it.src[0][0])+'</a></p>':'')+
         '<p>'+esc(it.d)+'</p>'+
         (it.steps?'<h3>Passo a passo</h3><ol>'+it.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ol>':'')+
         '<p class="prec">'+(it.p==="e"?'Marcador em cima do local identificado no mapa da comunidade.':'Área aproximada: o círculo mostra a região descrita nos guias. Procure dentro dele.')+'</p>'+
@@ -220,9 +241,9 @@ td:last-child{font-weight:600;padding-right:0}
   function abrir(id,semVoo){
     sel=id;aba="locais";desenhar();
     var it=ITEMS.filter(function(i){return i.id===id})[0];
-    if(!semVoo)voar(it);
+    if(!semVoo){voar(it);if(map&&marcas[id]){map.once("moveend",function(){if(sel===id)marcas[id].openPopup()})}}
   }
-  function fechar(){sel=null;if(circulo&&map){map.removeLayer(circulo);circulo=null}desenhar()}
+  function fechar(){sel=null;if(map)map.closePopup();if(circulo&&map){map.removeLayer(circulo);circulo=null}desenhar()}
 
   $("conteudo").addEventListener("click",function(e){
     var r=e.target.closest(".row");if(r){abrir(r.getAttribute("data-id"));return}
