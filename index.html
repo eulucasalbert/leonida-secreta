@@ -92,6 +92,7 @@ td:last-child{font-weight:600;padding-right:0}
 .leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
 .pp{display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.35}
 .pp img{width:100%;border-radius:8px;aspect-ratio:16/10;object-fit:cover}
+.pp img.il,.det img.il{aspect-ratio:16/9}
 .pp b{font:700 18px/1.1 var(--font-display)}
 .ppv{align-self:flex-start;padding:2px 8px;border-radius:6px;color:#10242c;font-weight:600}
 .ppc{color:var(--muted);font-size:12.5px}
@@ -178,7 +179,7 @@ td:last-child{font-weight:600;padding-right:0}
 
   function cartao(it){
     var c=CATS[it.cat];
-    return '<div class="pp">'+(it.ph?'<img src="photos/'+it.ph+'.jpg" alt="">':'')+
+    return '<div class="pp">'+(it.il?'<img class="il" src="photos/'+it.il+'.jpg" alt=""><span class="ppc">Ilustração parecida, não é captura do jogo</span>':(it.ph?'<img src="photos/'+it.ph+'.jpg" alt="">':''))+
       '<b>'+esc(it.t)+'</b>'+
       '<span class="ppv" style="background:'+c.cor+'">'+esc(it.val||c.nome)+'</span>'+
       (it.cap?'<span class="ppc">'+esc(it.cap)+'</span>':'')+
@@ -223,8 +224,9 @@ td:last-child{font-weight:600;padding-right:0}
         '<div class="tags"><span class="tag val" style="background:'+c.cor+'">'+esc(c.nome)+'</span>'+
           (it.cap?'<span class="tag">'+esc(it.cap)+'</span>':'')+(it.val?'<span class="tag">'+esc(it.val)+'</span>':'')+'</div>'+
         '<h2>'+esc(it.t)+'</h2>'+
+        (it.il?'<img class="il" src="photos/'+it.il+'.jpg" alt="Ilustração de um carro parecido com: '+esc(it.t)+'"><p class="cred">Ilustração feita por @eulucasalbert para dar uma ideia do carro. Não é captura do jogo; o modelo e a pintura reais podem ser diferentes.</p>':'')+
         (it.ph?'<img src="photos/'+it.ph+'.jpg" alt="Imagem do jogo: '+esc(it.t)+'"><p class="cred">'+(it.phn?'Mostra: '+esc(it.phn)+'. ':'')+'Imagem: GTA VI Landmarks Data (CC BY 4.0), map.gtadb.org</p>':'')+
-        (it.ph?'':'<p class="cred">Sem foto de uso livre deste ponto. '+(it.cat==="carro"?'Fotos do carro':'Fotos do local')+' no guia: <a href="'+(it.foto||it.src[0])[1]+'" target="_blank" rel="noopener">'+esc((it.foto||it.src[0])[0])+'</a></p>')+
+        (it.ph?'':'<p class="cred">'+(it.il?'':'Sem foto de uso livre deste ponto. ')+(it.cat==="carro"?(it.il?'Carro real no jogo':'Fotos do carro'):'Fotos do local')+' no guia: <a href="'+(it.foto||it.src[0])[1]+'" target="_blank" rel="noopener">'+esc((it.foto||it.src[0])[0])+'</a></p>')+
         (it.ph&&it.cat==="carro"?'<p class="cred">Foto do carro em si: <a href="'+(it.foto||it.src[0])[1]+'" target="_blank" rel="noopener">'+esc((it.foto||it.src[0])[0])+'</a></p>':'')+
         '<p>'+esc(it.d)+'</p>'+
         (it.steps?'<h3>Passo a passo</h3><ol>'+it.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ol>':'')+
