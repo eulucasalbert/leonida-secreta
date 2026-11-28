@@ -59,6 +59,13 @@ const S = {
   showSide: ["ShowGamer – missões secundárias e recompensas", "https://showgamer.com/en/guides/8169-gta-6-vse-pobochnye-zadaniya-polnyy-spisok-nagrady-i-propuskaemye-missii"],
   moba: ["Mobalytics – colecionáveis", "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-all-collectibles"],
   gmtCol: ["GMTreks – colecionáveis", "https://gmtreks.com/gta6/page/01M7Q14Z47TMRMR101MF07KYYA"],
+  house: ["GTA6.house – duplicação de bolsa", "https://gta6.house/guides/gta-6-stash-bag-duplication-money-glitch"],
+  comicDupe: ["ComicBook – glitch da bolsa", "https://comicbook.com/gaming/news/ultra-fast-gta-6-stash-bag-money-glitch-lets-users-make-1-5-million-in-5-minutes/"],
+  rant: ["Game Rant – duplicação de bolsa", "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6/"],
+  insider: ["Insider Gaming – duplicação de bolsa", "https://insider-gaming.com/how-to-gta-6-money-glitch-stash-bag-duplication/"],
+  skDupe: ["Sportskeeda – $600 mil em três minutos", "https://www.sportskeeda.com/esports/new-gta-6-money-duplication-glitch-can-net-600k-three-minutes"],
+  bugsCar: ["GTA6BUGS – clonar carro com a Burrito", "https://gta6bugs.com/bugs/gta-6-car-dupe-glitch-98-burrito-clone"],
+  meow: ["MeowDB – lista de glitches", "https://meowdb.com/gta6/glitches"],
   keenCheats: ["KeenGamer – cheats e como liberar", "https://www.keengamer.com/articles/guides/gta-6-all-cheat-codes-for-ps5-and-xbox-and-how-to-unlock-them/"]
 };
 
@@ -441,7 +448,17 @@ const ITEMS = [
     cap: "Jason e Lucia + 2 vans registradas", val: "≈ $115.000 a cada 7–10 min",
     d: "Mesma localização, montagem mais chata. Com duas vans de porta-malas de 10 espaços registradas e as duas vans de ursinho levadas para dentro do galpão, você fica com quatro vans para saquear e vende 12 bolsas de uma vez, cerca de $9.600 cada. Os relatos depois do patch são mistos.",
     steps: ["Leve Jason e Lucia ao galpão. Como Jason, chame a van 1, saqueie e guarde nela.", "Estacione uma van de ursinho dentro, de ré para o portão. Troque para Lucia e faça o mesmo com a outra.", "Como Jason, peça para Lucia pegar seu carro pessoal e vender o saque.", "Peça a van 2 pelo app Scooter Bros e estacione de ré numa vaga de carga.", "Troque para Lucia e volte para Jason: devem aparecer quatro vans saqueáveis.", "Venda ao Dunk (cap. 2) ou ao Tyrone (cap. 3, melhor preço) e deposite no BuckMe.", "Se as vans sumirem: vá para casa, durma, jogue a próxima missão e confira de novo."],
-    src: [S.bugs4] }
+    src: [S.bugs4] },
+  { id: "dupe", cat: "glitch", t: "Duplicação de bolsa: o mais rápido", x: -1890, y: -2935, p: "a", r: 120,
+    cap: "Novo em 27/11/2026 · funciona em qualquer lugar", val: "Centenas de milhares por bolsa",
+    d: "Apareceu hoje e é de longe o glitch mais rápido: largar e pegar de volta uma bolsa de saque, sem mexer o personagem, soma de novo o valor original da bolsa a cada vez. Não depende de lugar; o marcador está no galpão porque é o jeito mais seguro de conseguir as bolsas. Os relatos divergem no teto: um guia fala em cerca de 12 repetições por bolsa, um site em máximo de $130 mil por bolsa e outro chegou a $310–330 mil. Ainda não foi corrigido, mas a imprensa aposta que cai logo.",
+    steps: ["Consiga uma ou duas bolsas com notas marcadas, joias ou droga. Bolsa mais valiosa rende mais por repetição.", "Agache segurando a bolsa.", "Abra a roda de armas (L1), passe para Itens (R1) e selecione a bolsa.", "Segure Círculo para largar no chão.", "Sem tocar no analógico esquerdo, gire só a câmera com o direito até aparecer a opção de pegar, e pegue.", "Repita até o valor parar de subir. Com duas bolsas, largue primeiro a 2/2 e depois a 1/1.", "Venda: Tyrone paga melhor (cap. 3); antes disso, Donnie, Dunk ou Brian.", "Mexer o personagem quebra o truque. Deixe espaço no BuckMe e faça um salvamento manual antes."],
+    src: [S.rant, S.comicDupe, S.insider, S.skDupe, S.house] },
+  { id: "clone", cat: "glitch", t: "Clonar carro com a '98 Burrito", x: -1750, y: -2915, p: "a", r: 120,
+    cap: "Difícil de repetir", val: "Carro com porta-malas de 10 espaços",
+    d: "Achado em 25/11, depois do patch. Não dá dinheiro direto: serve para deixar qualquer carro com o porta-malas de 10 espaços da van, o que acelera os outros glitches. Não clone um carro que você não quer perder, porque bugs de vaga já apagaram carros personalizados.",
+    steps: ["Roube a '98 Burrito parada à esquerda no galpão e registre no Pay 'n' Spray ou com o Moses.", "Estacione o carro que quer clonar na vaga temporária do seu apartamento.", "Leve a Burrito registrada de volta ao galpão e pare entre o caminhão e a van de ursinho.", "Troque de personagem algumas vezes para as vans reaparecerem.", "Se a sua van sumir, chame de novo pelo Scooter Bros. Repita até o carro da vaga temporária chegar registrado como a van.", "Confira se o porta-malas tem 10 espaços."],
+    src: [S.bugsCar] },
 ];
 
 const DICAS = [
@@ -556,7 +573,30 @@ const DICAS = [
       ["Tanque Rhino", "← ↑ → ↓ ← → ← ↑", "Todos os desafios de Sobrevivência"]
     ],
     src: [S.cheats, S.keenCheats] },
+  { t: "Todos os glitches de dinheiro: o que funciona",
+    d: "Situação em 27/11/2026, patch 01.002.002. Tudo só no modo história, sem relato de banimento. Use um slot de save separado.",
+    tabela: [
+      ["Duplicação de bolsa", "Funciona, vários sites confirmam", "Centenas de milhares por bolsa"],
+      ["Galpão Apollo, 4 vans", "Funciona, relatos mistos", "≈ $115.000 por 7–10 min"],
+      ["Galpão Apollo, básico", "Funciona", "≈ $8.640 por 5 min"],
+      ["Clonar carro com a Burrito", "Funciona, difícil de repetir", "Sem dinheiro direto"],
+      ["Reinício de assalto a loja", "Relatos mistos", "Não informado"],
+      ["Bolsa acima do limite", "Um relato só", "$4.000 numa bolsa de $3.200"],
+      ["Save no conserto do telhado", "Um vídeo só", "$5.000 a $8.000 por load"],
+      ["Contador do porta-malas travado", "Não confirmado", "Outro jogador diz que não paga"],
+      ["Sequência no direcional", "Não é glitch", "É o cheat de $250.000"]
+    ],
+    src: [S.meow, S.rant, S.bugs1, S.bugs4, S.leoni] },
+  { t: "Os glitches menos confiáveis, como tentar",
+    d: "Reinício de assalto a loja: assalte as lojas perto da casa do Jason, entre numa missão que abre com cena, escolha Reiniciar Missão e depois Sair da Missão; um jogador não conseguiu reproduzir. Bolsa acima do limite: encha até $2.800 e abra o cofre por último. As supostas duplicações no trailer do Dunk, na maioria, não são reais.",
+    src: [S.meow, S.bugs1] },
+  { t: "Quando o dinheiro some: não é bug",
+    d: "O pagamento do Brian's Lockup só chega depois da próxima missão dele, por e-mail e na caixa de correio. O Donnie paga depois de você dormir cerca de um dia: espere a mensagem e pegue na caixa de correio do Jason. Se as bolsas sumirem depois da cena do motel no capítulo 2, confira o porta-malas do seu próprio carro. Armas que somem do porta-malas costumam estar no armário de uma loja de armas.",
+    src: [S.meow] },
+  { t: "Truques que não são de dinheiro",
+    d: "Câmera em primeira pessoa: configure o touchpad para Câmera, sente num carro, abra e feche o celular e toque rápido no botão de câmera; para sair, carregue um save, use um guarda-roupa ou troque de personagem. Atravessar paredes: agache num canto apertado e tire o celular; você pode cair para baixo do mapa, então salve antes.",
+    src: [S.meow] },
   { t: "Cuidado com vídeo de glitch falso",
-    d: "Muitos vídeos de dinheiro infinito em todos os consoles mostram só o cheat de $250.000, que não é glitch e não salva. Truques de duplicar carro são do GTA Online antigo, não do GTA VI. O único esquema confirmado por vários veículos até 27/11/2026 é o do galpão das vans de ursinho.",
+    d: "Muitos vídeos de dinheiro infinito em todos os consoles mostram só o cheat de $250.000, que não é glitch e não salva. Truques de duplicar carro são do GTA Online antigo, não do GTA VI. Os confirmados por vários veículos até 27/11/2026 são o galpão das vans de ursinho e a duplicação de bolsa.",
     src: [S.leoni, S.comic] }
 ];
