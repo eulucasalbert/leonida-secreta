@@ -308,8 +308,8 @@ td:last-child{font-weight:600;padding-right:0}
 
   function cartao(it){
     var c=CATS[it.cat];
-    return '<div class="pp">'+(it.il?'<img class="il" src="photos/'+it.il+'.jpg" alt="">':(it.ph?'<img src="photos/'+it.ph+'.jpg" alt="">':''))+
-      '<div class="ppb">'+(it.il?'<span class="ppc">'+(it.ia?'Ilustração feita com IA':'Ilustração parecida')+', não é captura do jogo</span>':'')+
+    return '<div class="pp">'+(it.gp?'<img src="photos/'+it.gp+'.jpg" alt=""><div class="ppb" style="padding-bottom:0"><span class="ppc">Captura de @eulucasalbert no jogo</span></div>':it.il?'<img class="il" src="photos/'+it.il+'.jpg" alt="">':(it.ph?'<img src="photos/'+it.ph+'.jpg" alt="">':''))+
+      '<div class="ppb">'+(it.il&&!it.gp?'<span class="ppc">'+(it.ia?'Ilustração feita com IA':'Ilustração parecida')+', não é captura do jogo</span>':'')+
       '<b>'+esc(it.t)+'</b>'+
       '<span class="ppv" style="background:'+c.cor+'">'+esc(it.val||c.nome)+'</span>'+
       (it.cap?'<span class="ppc">'+esc(it.cap)+'</span>':'')+
@@ -343,7 +343,7 @@ td:last-child{font-weight:600;padding-right:0}
   function fontes(src){return '<h3>Fontes</h3><ul class="fontes">'+src.map(function(s){return '<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>'}).join("")+'</ul>'}
   function tabela(t){return '<div class="tw"><table>'+t.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+'</table></div>'}
   function linha(it){
-    var c=CATS[it.cat],f=it.il||it.ph;
+    var c=CATS[it.cat],f=it.gp||it.il||it.ph;
     return '<button class="row'+(ACH[it.id]?' ok':'')+'" data-id="'+it.id+'" style="--c:'+c.cor+'">'+(ACH[it.id]?'<span class="chk" aria-label="encontrado">✓</span>':'')+'<span class="thumb">'+
       (f?'<img src="photos/'+f+'.jpg" alt="" loading="lazy"><span class="dot">'+ico(it.cat,12)+'</span>':ico(it.cat,26))+'</span>'+
       '<span><span class="ttl">'+esc(it.t)+'</span><span class="meta">'+(it.val?'<em>'+esc(it.val)+'</em>':'')+(it.val&&it.cap?' · ':'')+esc(it.cap||'')+'</span></span>'+
@@ -365,10 +365,11 @@ td:last-child{font-weight:600;padding-right:0}
       el.innerHTML='<article class="det" style="--c:'+c.cor+'">'+
         '<button class="volta" id="volta">← Todos os locais</button>'+
         '<h2>'+esc(it.t)+'</h2>'+
-        (it.il?'<div class="capa"><img class="il" src="photos/'+it.il+'.jpg" alt="Ilustração: '+esc(it.t)+'">'+selo+'</div><p class="cred">'+(it.ia?'Ilustração gerada por IA (Magnific) para dar uma ideia. Não é captura do jogo; '+(it.cat==="carro"?'o modelo e a pintura reais':'o lugar e os detalhes reais')+' podem ser diferentes.':'Ilustração feita por @eulucasalbert para dar uma ideia do carro. Não é captura do jogo; o modelo e a pintura reais podem ser diferentes.')+'</p>':'')+
-        (it.ph?'<div class="capa"><img src="photos/'+it.ph+'.jpg" alt="Imagem do jogo: '+esc(it.t)+'">'+(it.il?'':selo)+'</div><p class="cred">'+(it.phn?'Mostra: '+esc(it.phn)+'. ':'')+'Imagem: GTA VI Landmarks Data (CC BY 4.0), map.gtadb.org</p>':'')+
-        (!it.il&&!it.ph?'<div class="capa semfoto">'+ico(it.cat,54)+selo+'</div>':'')+
-        (it.ph||it.ext?'':'<p class="cred">'+(it.il?'':'Sem foto de uso livre deste ponto. ')+(it.cat==="carro"?(it.il?'Carro real no jogo':'Fotos do carro'):(it.il?'Como é no jogo':'Fotos do local'))+' no guia: '+guia+'</p>')+
+        (it.gp?'<div class="capa"><img src="photos/'+it.gp+'.jpg" alt="Captura do jogo: '+esc(it.t)+'">'+selo+'</div><p class="cred">Captura de @eulucasalbert jogando'+(it.gpn?'. Mostra '+esc(it.gpn):'')+'.</p>':'')+
+        (it.il&&!it.gp?'<div class="capa"><img class="il" src="photos/'+it.il+'.jpg" alt="Ilustração: '+esc(it.t)+'">'+selo+'</div><p class="cred">'+(it.ia?'Ilustração gerada por IA (Magnific) para dar uma ideia. Não é captura do jogo; '+(it.cat==="carro"?'o modelo e a pintura reais':'o lugar e os detalhes reais')+' podem ser diferentes.':'Ilustração feita por @eulucasalbert para dar uma ideia do carro. Não é captura do jogo; o modelo e a pintura reais podem ser diferentes.')+'</p>':'')+
+        (it.ph?'<div class="capa"><img src="photos/'+it.ph+'.jpg" alt="Imagem do jogo: '+esc(it.t)+'">'+(it.il||it.gp?'':selo)+'</div><p class="cred">'+(it.phn?'Mostra: '+esc(it.phn)+'. ':'')+'Imagem: GTA VI Landmarks Data (CC BY 4.0), map.gtadb.org</p>':'')+
+        (!it.il&&!it.ph&&!it.gp?'<div class="capa semfoto">'+ico(it.cat,54)+selo+'</div>':'')+
+        (it.ph||it.ext||it.gp?'':'<p class="cred">'+(it.il?'':'Sem foto de uso livre deste ponto. ')+(it.cat==="carro"?(it.il?'Carro real no jogo':'Fotos do carro'):(it.il?'Como é no jogo':'Fotos do local'))+' no guia: '+guia+'</p>')+
         (it.ph&&it.cat==="carro"?'<p class="cred">Foto do carro em si: '+guia+'</p>':'')+
         (it.val||it.cap?'<div class="fatos">'+(it.val?'<div class="fato val"><small>'+(it.ext?'Onde':'Destaque')+'</small><span>'+esc(it.val)+'</span></div>':'')+(it.cap?'<div class="fato"><small>'+(it.ext?'Quando':'Requisito')+'</small><span>'+esc(it.cap)+'</span></div>':'')+'</div>':'')+
         '<p>'+esc(it.d)+'</p>'+
